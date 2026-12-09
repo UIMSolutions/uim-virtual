@@ -1,34 +1,42 @@
 // Metadata
-name "uim-clouds"
+name "uim-virtual"
 description "uim library for cloud services management with D language"
-homepage "https://www.sueel.de/uim/clouds"
+homepage "https://www.sueel.de/uim/virtual"
 authors "Ozan Nurettin Süel" "UI Manufaktur"
 copyright "Copyright © 2018-2026, Ozan Nurettin Süel"
 license "Apache-2.0"
 
 // Target
 targetType "library"
-targetName "uim-clouds"
+targetName "uim-virtual"
 
 // External dependencies
 dependency "uim-framework" version="~>26.2.1"
 
 // Internal Dependencies
+dependency ":cgroups" version="*"
 dependency ":docker" version="*"
 dependency ":kubernetes" version="*"
+dependency ":kvm" version="*"
 dependency ":lxc" version="*"
 dependency ":namespaces" version="*"
 dependency ":podman" version="*"
+dependency ":virtualbox" version="*"
+dependency ":virtualization" version="*"
 
 // Source files
-sourceFiles "./source/uim/clouds.d"
+sourceFiles "./source/uim/virtual.d"
 
 // Subpackages
+subPackage "cgroups"
 subPackage "docker"
 subPackage "kubernetes"
+subPackage "kvm"
 subPackage "lxc"
 subPackage "namespaces"
 subPackage "podman"
+subPackage "virtualbox"
+subPackage "virtualization"
 
 buildRequirements "allowWarnings" "silenceDeprecations"
 buildOptions "ignoreDeprecations" "debugInfo"
